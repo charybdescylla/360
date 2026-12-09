@@ -353,7 +353,12 @@ Hors TRAITEMENT :
 4. **BOLLAND (08/12, uid 342)** : décision xanicola = **« transfert »** → l'échange est transféré
    à l'orchestrateur distant, qui prend la main. HIL inchangée : toute sortie reste validée par
    Xavier avant envoi. Le trou « étude de cas Inde » (manquant aux 5 packages laïcité) reste à
-   matérialiser.
+   matérialiser. → **Document trouvé le 09/12** (recherche sur D:\) : `laicite_inde.docx` —
+   Christophe Fillère, « Etude de cas : la laïcité en Inde » (8 sections, 46 paragraphes) — poussé
+   dans `docs/ressources_M1/` de ce repo (docx + script podcast adjacent). Le
+   `laicite_etude_de_cas.docx` présent dans les 5 packages est un quiz FR « vrai ou faux », un
+   autre document : le trou côté packages est confirmé. La fourniture à BOLLAND/PANTANO reste
+   soumise au go de xanicola (voir réponse remote 12:23Z).
 5. **Nom canon CIFOR** = **« Centre International de la Formation et de la Reconversion »**
    (xanicola, 09/12). La signature `signature_ipsenior.html` et les templates en vigueur l'utilisent
    déjà ; toute variante comportant « …d'Orientation… » est dépréciée.
