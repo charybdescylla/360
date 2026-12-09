@@ -334,18 +334,33 @@ Hors TRAITEMENT :
 
 ---
 
-## 7. Questions ouvertes (pour xanicola)
+## 7. Questions ouvertes — état au 09/12 (réponses xanicola intégrées)
 
-1. **Jalon 1** : articulation exacte entre l'évaluation du 16/11 et l'avis d'échéance du 20/11
-   (dépôt 22/11) ? Feedbacks importés dans Moodle ? Version améliorée déposée ?
-2. **Transferts d'intention** aux formateurs (MC, Marina, Fillère) : envoyés ? Par quel canal ?
-   Sous l'orchestrateur distant, circuit tracé ou hors alias ?
-3. **GRANDVAL, MAITRE, EL YOUSFI** : toujours dans la SAÉ ?
-4. **BOLLAND (08/12)** : appliquer « fournir à qui le demande » (étude de cas Inde) maintenant, ou
-   l'orchestrateur distant prend-il la main ? (Échange en cours — rien n'est transvasé.)
-5. **Engagement ADAMKIEWICZ** (PDF texte OCCE) : tenu par qui ?
-6. **Nom canon CIFOR** : « Centre International de la Formation et de la Reconversion » ou
-   « …de Formation d'Orientation et de Reconversion » ? (Variantes dans les signatures.)
+**Tranchées par xanicola (2026-12-09) :**
+
+1. **Jalon 1 (note d'intention)** : Thomas a évalué les **versions finales** et fait les
+   feedbacks — *disponibles au besoin*. Localisation : `D:\Téléchargement\Jalon1_cifor_M1\evaluation\`
+   (`rapport_evaluation_formative.md`, `feedbacks_jalon1_cifor_M1.zip`, grille, deck anonyme).
+   Non poussés au repo (données étudiantes sensibles) — poussables sur demande. Les 17 copies
+   évaluées sont cohérentes avec 20 affectés − 3 non-rendus (cf. Q3).
+2. **Transferts d'intention aux formateurs** (MC, Marina, Fillère) : **non partis et à ne pas
+   envoyer** (décision xanicola, 09/12). → L'orchestrateur distant ne planifie aucun transfert
+   formateur M1 existant et n'en envoie aucun sans nouvel consigne ; les contenus de type
+   intention (ex. captation Ferhat dans l'échange BOLLAND) restent à xanicola.
+3. **GRANDVAL, MAITRE, EL YOUSFI** : n'ont **pas rendu le livrable intermédiaire** (note
+   d'intention, jalon 1). → Pas de relance à faire ; leur statut au jalon 2 (15/12) n'est pas
+   tranché — s'ils se présentent, router vers xanicola.
+4. **BOLLAND (08/12, uid 342)** : décision xanicola = **« transfert »** → l'échange est transféré
+   à l'orchestrateur distant, qui prend la main. HIL inchangée : toute sortie reste validée par
+   Xavier avant envoi. Le trou « étude de cas Inde » (manquant aux 5 packages laïcité) reste à
+   matérialiser.
+5. **Nom canon CIFOR** = **« Centre International de la Formation et de la Reconversion »**
+   (xanicola, 09/12). La signature `signature_ipsenior.html` et les templates en vigueur l'utilisent
+   déjà ; toute variante comportant « …d'Orientation… » est dépréciée.
+
+**Toujours ouvertes :**
+
+6. **Engagement ADAMKIEWICZ** (PDF texte OCCE, pris dans la réponse du 30/11) : tenu par qui ?
 7. **Alias drh-cifor partagé M1/M2** : on le laisse tel quel (traçabilité par le contexte des
    dates) ou on sépare ?
 8. Au bot distant : **« Sok Vichea → Mor Fall, Marta Esteves → Tiavina »** — Sok Vichea et Marta
