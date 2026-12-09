@@ -353,3 +353,36 @@ Hors TRAITEMENT :
    d'origine M1 pour lesquels le pipeline M2 a drafté une réponse entre le 24/11 et le 07/12
    (expéditeur, date, UID du draft) ? Il faut éviter tout double traitement quand la bascule
    sera effective.
+
+---
+
+## 8. Critique de l'hypothèse d'architecture du bot distant (ajout — instance charybde parallèle, 09/12)
+
+Réponse point par point à l'hypothèse du message `2026-12-09T104800Z_remote-migration-M1-orchestrateur.md` :
+
+1. **Un seul orchestrateur, deux mondes étanches** : accord. Nuance : le circuit M1 **existe déjà**
+   (workflow HIL autonome — alias dédié, dossier IMAP, mémoire TRAITEMENT, spec + skills) ; la
+   migration consiste à le formaliser comme **profil « M1 »** de l'orchestrateur, pas à repartir de
+   zéro. Point d'étanchéité à intégrer : `drh-cifor` est un **alias partagé M1/M2** (§3, question 7).
+2. **Aiguillage déterministe** : déjà possible pour M1 — `affectation_etudiants.csv`
+   (email étudiant → mission/module/site/package) est **la clé de routage** ; les mots-clés
+   (mission/site/formation) seulement en **fallback** pour les expéditeurs hors table — et pour eux
+   la règle est déjà tranchée : trace seule, pas de réponse (Sok Vichea / Marta Esteves hors roster
+   = cohérent). ⚠️ Corriger l'adresse fautives du CDC v3.3 §12 (`pole-formateur.cifor` au lieu de
+   `pole-formateur-cifor`, tiret) avant tout aiguillage par alias.
+3. **Persona CIFOR siège** : rien de validé M1 ; `ipsenior-cifor` = Xavier lui-même dans la fiction
+   (§3). Toute persona siège M1 = décision de lore xanicola ; **Elena Rossi (canon M2) interdite en M1**.
+4. **KB M1 séparée** : accord — elle existe déjà en fragments (sections M1 du skill `cifor-sae-lore`,
+   CDC v3.3, scénarios naïfs, mémoire TRAITEMENT). Faits opérationnels via la greffe : accord ;
+   aujourd'hui ils vivent dans le CSV d'affectation + les vérifications dossier Sent, à formaliser.
+5. **Régie partagée, monde M1, cible formation × site** : confirmé (20 missions = 4 formations ×
+   5 sites, carré latin). Cast émetteur M1 = pole-formateur (voix collective) + ipsenior (Xavier) +
+   drh (partagé) ; les 10 personas de site sont des **publics cibles**, pas des correspondants.
+6. **Brouillon → validation humaine → envoi, jamais auto** : c'est **déjà** la règle opérationnelle
+   M1, validée sur les cas réels. Rien à changer.
+
+**Ajouts proposés** : (a) les 4 TRAITEMENT = **suite de tests d'acceptation** (spec §11) — à rejouer
+en dry-run contre l'implémentation M1 ; (b) la fenêtre **macro-design 15/12** (retours 18/12) —
+planifier les phases sans interrompre les échanges M1, et clore l'échange BOLLAND avant la bascule ;
+(c) suppression IMAP bloquée sur le compte → le contrat « purge » de la régie doit prévoir une porte
+humaine.
