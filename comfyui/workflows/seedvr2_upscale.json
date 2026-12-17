@@ -1,0 +1,13 @@
+{
+  "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "seedvr2_3b_int8_convrot.safetensors", "weight_dtype": "default"}},
+  "2": {"class_type": "VAELoader", "inputs": {"vae_name": "seedvr2_ema_vae_fp16.safetensors"}},
+  "3": {"class_type": "LoadImage", "inputs": {"image": "cifor/source.png"}},
+  "4": {"class_type": "ResizeImageMaskNode", "inputs": {"input": ["3", 0], "resize_type": "scale by multiplier", "resize_type.multiplier": 4.0, "scale_method": "lanczos"}},
+  "5": {"class_type": "SeedVR2Preprocess", "inputs": {"resized_images": ["4", 0]}},
+  "6": {"class_type": "VAEEncode", "inputs": {"pixels": ["5", 0], "vae": ["2", 0]}},
+  "7": {"class_type": "SeedVR2Conditioning", "inputs": {"model": ["1", 0], "vae_conditioning": ["6", 0]}},
+  "8": {"class_type": "KSampler", "inputs": {"model": ["1", 0], "positive": ["7", 0], "negative": ["7", 1], "latent_image": ["6", 0], "seed": 0, "steps": 1, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0}},
+  "9": {"class_type": "VAEDecode", "inputs": {"samples": ["8", 0], "vae": ["2", 0]}},
+  "10": {"class_type": "SeedVR2PostProcessing", "inputs": {"images": ["9", 0], "original_resized_images": ["4", 0], "color_correction_method": "lab"}},
+  "11": {"class_type": "SaveImage", "inputs": {"images": ["10", 0], "filename_prefix": "cifor/seedvr2_x4"}}
+}
