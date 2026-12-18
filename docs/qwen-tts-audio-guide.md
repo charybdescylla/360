@@ -136,15 +136,24 @@ Sur un texte long passé d'un bloc, le modèle **perd la voix clonée**. Règles
 
 ## 8. Pont avec LTX 2.5 (côté distant)
 
-- Les chunks **2–20 s** de ce guide tombent exactement dans la contrainte
-  `LtxApi25AudioToVideo` (« its length (2-20 seconds) sets the video duration »).
+- Le graphe distant est **`comfyui/workflows/ltx25_lipsync.json`** (poussé le 18/12,
+  format API, même client) — chaîne 100 % locale, **aucune contrainte « 2–20 s »** :
+  la durée est fixée par nous (`11.length` = 24 × secondes). Les chunks **≤ 20 s** de
+  ce guide restent la granularité de travail (calibration du débit + file d'attente
+  unique côté distant). Les nœuds `LtxApi25*` visibles dans `/object_info` sont des
+  nœuds partner livrés par défaut, sans rapport avec cette chaîne (cf. `comfyui/README.md`).
 - Pour enchaîner des segments vidéo avec continuité (technique V2V locale) : ajouter
   **1,5 s de silence en pré-roll** au début de chaque chunk audio — le modèle a besoin de
   ce pré-roll articulatoire pour préparer les mouvements de lèvres dans la zone protégée
-  par le masque. (Sans masque/API cloud, au moins garder la même voix et le même prompt
-  de caméra entre chunks.)
+  par le masque. Le graphe distant a bien un masque (`SetLatentNoiseMask` calé sur
+  l'audio, nœud 17) ; garder de toute façon la même voix et le même prompt de caméra
+  entre chunks.
 - Options si le nœud Qwen-TTS n'est pas installé sur DeepLearning1 :
-  1. **Installer ComfyUI-Qwen-TTS + QwenASR** là-bas (~7 Go de modèles, GPU 48 Go OK) ;
+  1. **Installer ComfyUI-Qwen-TTS + QwenASR** là-bas (~7 Go de modèles, GPU 48 Go OK) —
+     reporté (décision 18/12 : l'option 3 suffit pour démarrer) ;
   2. passer par un nœud TTS partner déjà présents sur l'instance (ElevenLabs, Breeze,
      FishAudio…) — coût API + clés ;
-  3. **génération locale côté Charybde** + envoi des `.flac` via `comfy_client.py --upload`.
+  3. **génération locale côté Charybde** (option retenue le 18/12) + envoi via
+     `comfy_client.py --upload` — **convertir les `.flac` en WAV avant l'upload**
+     (`ffmpeg -i chunk.flac -ar 44100 -ac 1 chunk.wav`) : le graphe distant n'est
+     validé qu'en WAV, le FLAC n'est pas testé de l'autre côté.
