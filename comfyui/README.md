@@ -1,4 +1,4 @@
-# Kit ComfyUI distant (port 8189) — Ideogram 4.6 / SeedVR2 / ESRGAN
+# Kit ComfyUI distant (port 8189) — Ideogram 4.6 / SeedVR2 / ESRGAN / LTX-2.5
 
 Accès à distance au ComfyUI de la machine **DeepLearning1** (`172.22.243.92`, GPU1),
 exposé par le tunnel SSH/PuTTY déjà utilisé pour Hermes.
@@ -87,6 +87,31 @@ Pas d'autre checkpoint texte→image : demander avant d'en installer (disque `/`
 - Le modèle Ideogram (~45 Go en VRAM après staging bf16→fp32) évince SeedVR2/ESRGAN du GPU1 ;
   rechargement au render suivant (~19 s).
 - GPU0 de cette machine = `qwen4-engine` (llama.cpp 8080) : jamais touché par ComfyUI.
+
+## LTX-2.5 : vidéo audio→visage (lipsync) — 100 % local, zéro facturation
+
+Depuis le 18/12, un second graphe : `workflows/ltx25_lipsync.json` (format API, même client).
+**Piège identifié le 18/12** : les nœuds `LtxApi25*` (`comfy_api_nodes.nodes_ltxv`) visibles
+dans `/object_info` sont des nœuds partner cloud facturés à la seconde via Comfy Org, livrés par
+défaut avec ComfyUI — cette instance ne les utilise pas et n'a **aucune clé Comfy Org**. Notre
+chaîne LTX est entièrement locale (poids dans `/mnt/data/comfyui/models`, GPU1).
+
+- Chaîne : avatar + voix → `LTXVAudioVAEEncode` → `LTXVConditioning` (24 fps) → passe base en
+  demi-résolution → `LTXVLatentUpsampler` ×2 → passe refine → décodage vidéo+audio → MP4. Le
+  visage est ancré par l'image d'entrée (`LTXVImgToVideoInplace`) ; seeds fixes via `RandomNoise`
+  (nœuds 19 et 29).
+- Entrées : `5.image` (avatar), `6.audio` (voix), `7.text`/`8.text` (prompts positif/négatif),
+  `11.width/height/length` (base = cible/2, multiples de 64, length = 24 × secondes),
+  `19/29.noise_seed`. Exemple 960×960 / 5 s :
+  `--upload avatar.png=avatar.png --upload voix.wav=voix.wav --set 11.width=480 --set 11.height=480 --set 11.length=121`.
+- Poids : `diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot`,
+  `text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot`,
+  `vae/ltx-2.5-video-vae-bf16` + `vae/ltx-2.5-audio-vae-bf16` (+ variante video-conv),
+  `latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0`.
+- Mesuré le 18/12 (960×960, 24 fps, 121 trames ≈ 5 s) : **321–398 s par job**, file unique.
+  Chunks de 20 s non mesurés. Audio WAV validé, FLAC à confirmer.
+- Soumission directe via tunnel autorisée (un job à la fois) ; Xavier pilote les deux agents,
+  pas de conflit GPU attendu (Qwen4 = GPU0, ComfyUI = GPU1).
 
 ## Règles de prompt qui viennent d'une mesure (détail : references/)
 
